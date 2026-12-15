@@ -49,6 +49,7 @@ PARTIALS <- c(site_head = "_partials/_head-d2.html", site_topbar = "_partials/_t
 
 fail <- function(...) stop(paste0(...), call. = FALSE)
 if (!file.exists(".github/pages/build_site.R")) fail("run this from the repository root")
+source(".github/pages/browser_repository.R", local = TRUE)
 source(".github/pages/stage_app.R", local = TRUE)
 if (as.character(utils::packageVersion("shinylive")) != SHINYLIVE)
   fail("shinylive ", SHINYLIVE, " is required; found ", as.character(utils::packageVersion("shinylive")))

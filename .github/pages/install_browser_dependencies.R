@@ -1,9 +1,5 @@
 # CI/build dependencies only. Visitors install nothing.
-# Reproduce the native R packages from the passing 2026-11-10 Pages build.
-# Both workflows run this step on Ubuntu 24.04 with R 4.6.0.
-if (identical(Sys.getenv("GITHUB_ACTIONS"), "true")) {
-  options(repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/noble/2026-11-10"))
-}
+source(".github/pages/browser_repository.R", local = TRUE)
 if (!requireNamespace('pak', quietly = TRUE)) {
   # Official prebuilt bootstrap: compiling pak's bundled curl requires headers
   # absent from a clean Ubuntu runner. pak then manages package system needs.
