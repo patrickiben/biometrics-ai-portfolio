@@ -1,4 +1,4 @@
-import {fields,labels,statuses,maxBytes,normalize,documentFor,csvFor,parseFile} from './core.mjs';
+import {fields,labels,statuses,maxBytes,normalize,documentFor,csvFor,importFile} from './core.mjs';
 const $=id=>document.getElementById(id);let state={study:'',rows:[]},selected=null,dirty=false,history=[],loaded=false;
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function notice(message){$('status').textContent=message;$('error').hidden=true;}
@@ -49,7 +49,7 @@ $('discard').onclick=()=>{edit(state.rows.find(r=>r.id===selected));render();not
 $('delete').onclick=run(()=>{noDraft();if(!selected)return;const id=selected;remember();state.rows=state.rows.filter(r=>r.id!==id);edit();render();notice('Removed '+id+'. Undo is available.');});
 $('undo').onclick=run(()=>{noDraft();if(!history.length)return;state=history.pop();edit();render();notice('Restored the previous register.');});
 $('reset').onclick=run(()=>{noDraft();replace({study:'',rows:[]},'Reset to a blank register. Undo restores the previous records.');});
-$('import').onchange=run(async event=>{const file=event.target.files[0];if(!file)return;try{noDraft();if(file.size>maxBytes)throw Error('The import exceeds 20 MiB.');const next=parseFile(await file.text(),file.name);replace(next,'Imported '+next.rows.length+' records. No content was sent to a server.');loaded=true;}finally{event.target.value='';}});
+$('import').onchange=run(async event=>{const file=event.target.files[0];if(!file)return;try{noDraft();if(file.size>maxBytes)throw Error('The import exceeds 20 MiB.');const current=state;const next=await importFile(await file.text(),file.name);noDraft();if(state!==current)throw Error("The register changed during import. Try again.");replace(next,'Imported '+next.rows.length+' records. No content was sent to a server.');loaded=true;}finally{event.target.value='';}});
 $('json').onclick=run(()=>{noDraft();download(JSON.stringify(documentFor(state),null,2)+'\n','application/json','study-deliverable-register.json');notice('Exported every row and field as JSON.');});
 $('csv').onclick=run(()=>{noDraft();download(csvFor(state),'text/csv;charset=utf-8','study-deliverable-register.csv');notice('Exported every row and field as spreadsheet-safe CSV.');});
 $('print').onclick=run(()=>{noDraft();printContent();window.print();});

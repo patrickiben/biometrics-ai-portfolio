@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "toolkit-study-plan",
+  "study": "Synthetic postmarketing follow-up",
+  "product": "Cardiovascular therapy",
+  "features": [
+    "rwe",
+    "pragmatic",
+    "longterm"
+  ],
+  "areas": [
+    "cardiovascular",
+    "renal"
+  ],
+  "authorities": [
+    "anvisa",
+    "cdsco",
+    "sahpra"
+  ],
+  "stages": [
+    {
+      "label": "IIIb",
+      "design": "cluster",
+      "endpoint": "survival",
+      "objective": "Compare care strategies assigned to clinics.",
+      "variable": "Time to first adjudicated cardiovascular event.",
+      "sensitivity": "Use cluster-aware inference and examine the effect of informative cluster size."
+    },
+    {
+      "label": "IV",
+      "design": "observational",
+      "endpoint": "longitudinal",
+      "objective": "Estimate real-world kidney function trajectories.",
+      "variable": "Repeated estimated glomerular filtration rate over two years.",
+      "sensitivity": "Check positivity, visit timing and how deaths or renal replacement therapy affect the estimand."
+    }
+  ]
+}

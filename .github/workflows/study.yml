@@ -14,7 +14,8 @@ permissions:
   contents: read
 jobs:
   study:
-    runs-on: ubuntu-latest
+    # Match the environment used to reproduce the committed numerical QC ledger.
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7

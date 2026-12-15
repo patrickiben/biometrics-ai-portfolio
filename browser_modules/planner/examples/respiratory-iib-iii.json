@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "toolkit-study-plan",
+  "study": "Synthetic respiratory study",
+  "product": "Maintenance inhaler",
+  "areas": [
+    "respiratory"
+  ],
+  "authorities": [
+    "mhra",
+    "hc",
+    "tga"
+  ],
+  "features": [
+    "seamless",
+    "adaptive"
+  ],
+  "stages": [
+    {
+      "label": "IIb",
+      "design": "parallel",
+      "endpoint": "binary",
+      "objective": "Select a regimen for further evaluation. Exclude these participants from the independent confirmation.",
+      "variable": "Response at week 12.",
+      "sizing": {
+        "target": 10,
+        "yield": 90
+      },
+      "comparison": {
+        "independent": true,
+        "inputs": {
+          "nA": 100,
+          "eventsA": 36,
+          "missingA": 10,
+          "nB": 100,
+          "eventsB": 27,
+          "missingB": 10
+        }
+      }
+    },
+    {
+      "label": "III",
+      "design": "parallel",
+      "endpoint": "rate",
+      "objective": "Describe the frequency of exacerbations over one year.",
+      "variable": "Exacerbations per 100 person-years under assigned treatment.",
+      "sensitivity": "Prespecify repeated episode rules and assess heterogeneity and within-person correlation.",
+      "comparison": {
+        "independent": true,
+        "inputs": {
+          "eventsA": 3,
+          "timeA": 150,
+          "eventsB": 10,
+          "timeB": 250
+        }
+      }
+    }
+  ]
+}

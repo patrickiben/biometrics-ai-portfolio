@@ -19,7 +19,8 @@ jobs:
         run: python -m unittest tools.tests.test_ecrf_release -v
   native:
     name: eCRF (${{ matrix.variant }})
-    runs-on: ubuntu-latest
+    # GitHub provides the pinned browser-stack Python 3.14.0 on Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false

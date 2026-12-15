@@ -1,6 +1,10 @@
 # Trial biostatistics toolkit
 
-Open-source tools, templates and worked examples for **biostatistics consultants and employees** across study planning, programming, operations and reporting. The worked examples focus on **early-phase clinical pharmacology**; each tool can be adapted where its methods and input contract fit the study.
+Open-source tools, templates and worked examples for **biostatistics consultants and employees** across study planning, programming, operations and reporting. Plan exploratory, confirmatory and postmarketing studies, combined phases, extensions and studies without a drug phase. The original clinical pharmacology and vaccine examples retain their study-specific methods.
+
+**[Study planning and outcome calculations](browser_modules/planner/README.md)** · [Phase, therapeutic area and regulatory reference](browser_modules/planner/REFERENCE.md) · [Participant-level R analyses](browser_modules/planner/native/README.md)
+
+Use **Import JSON or CSV** in the [deliverables register](https://patrickiben.github.io/biometrics-ai-portfolio/browser_modules/register/index.html) with a [ready-made oncology register](browser_modules/planner/ready/oncology-ib-iia-iii-iv.json). In this checkout the same control also accepts [editable study specifications](browser_modules/planner/examples/quick-start.json). Change the assumptions and reimport to calculate single-arm response rules, sample size, event targets and unadjusted outcome differences. Each method has a defined scope. Regional review prompts require local verification.
 
 **[Choose your task and get started](https://patrickiben.github.io/biometrics-ai-portfolio/GET_STARTED.html)** · [Home](https://patrickiben.github.io/biometrics-ai-portfolio/index.html) · [Full library](https://patrickiben.github.io/biometrics-ai-portfolio/START_HERE.html)
 

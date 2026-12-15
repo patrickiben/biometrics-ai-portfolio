@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "toolkit-study-plan",
+  "study": "Synthetic oncology program",
+  "product": "Investigational medicine",
+  "features": [
+    "biomarker",
+    "regional",
+    "longterm"
+  ],
+  "areas": [
+    "oncology",
+    "hematology"
+  ],
+  "authorities": [
+    {
+      "id": "fda",
+      "note": "Check acceptance of the response benchmark and assessment schedule."
+    },
+    {
+      "id": "ema",
+      "note": "Review regional representation and the effect of post-progression treatment."
+    }
+  ],
+  "stages": [
+    {
+      "label": "Ib",
+      "design": "dose",
+      "endpoint": "safety",
+      "objective": "Characterize tolerability at one fixed expansion dose.",
+      "variable": "At least one prespecified toxicity by day 28.",
+      "sizing": {
+        "target": 5,
+        "alternative": 2,
+        "yield": 95
+      }
+    },
+    {
+      "label": "IIa",
+      "design": "single",
+      "endpoint": "binary",
+      "objective": "Decide whether to investigate activity further.",
+      "population": "Participants with centrally confirmed biomarker positivity.",
+      "treatment": "Selected dose for all participants.",
+      "variable": "Confirmed objective response by week 16.",
+      "ice": "Count death or initiation of another anticancer drug before response as nonresponse.",
+      "summary": "Week 16 response proportion compared with a historical 10% benchmark.",
+      "sensitivity": "Prespecify response adjudication and missing-scan rules. Check worst-case outcomes and benchmark uncertainty.",
+      "sizing": {
+        "nullRate": 10,
+        "target": 30,
+        "alternative": 25,
+        "yield": 100
+      }
+    },
+    {
+      "label": "III",
+      "design": "parallel",
+      "endpoint": "survival",
+      "objective": "Estimate the difference in survival without progression.",
+      "population": "All randomized participants with qualifying disease.",
+      "treatment": "Selected dose A versus standard therapy B.",
+      "variable": "Months from randomization to progression or death.",
+      "ice": "Continue assessments after treatment discontinuation or switching. Count death as an event.",
+      "summary": "Difference in event-free probability at month 2. Check the separate log-rank design assumption.",
+      "sensitivity": "Kaplan-Meier estimate. Investigate informative assessment loss and nonproportional hazards.",
+      "sizing": {
+        "target": 0.75,
+        "alternative": 0.8,
+        "yield": 60
+      },
+      "comparison": {
+        "independent": true,
+        "inputs": {
+          "nA": 4,
+          "tableA": "1,1,1\n2,1,1",
+          "nB": 4,
+          "tableB": "1,0,1\n2,1,2",
+          "horizon": 2
+        }
+      }
+    },
+    {
+      "label": "IV",
+      "design": "observational",
+      "endpoint": "rate",
+      "objective": "Describe delayed serious events after first exposure.",
+      "variable": "Incident events per 100 person-years.",
+      "sensitivity": "Define active comparator and time zero, check overlap and residual confounding."
+    }
+  ]
+}

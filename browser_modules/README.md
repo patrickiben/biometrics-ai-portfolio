@@ -12,7 +12,7 @@
 | Methods | Configurable sandbox, carryover and C-QTc simulations; the worked study reproduces its fixed synthetic six-stage analysis. It is not a general uploaded-study workflow. |
 | Validation | Original ten gates and eighteen frozen seeded defects, run against a reviewed toolkit snapshot. Manual, unsigned, stale and partial-evidence states remain distinct. Arbitrary uploaded code is not executed. |
 | LOCALMIND | Editable manual findings worklist; optional browser-local WebGPU inference returns controlled suggestions that are neither applied nor approved automatically. |
-| Deliverables register | Blank workspace or full 132-row reference; every field editable, JSON/CSV/print, complete exports even when filtering. |
+| Deliverables register | Import [study specifications or ready-made examples](planner/README.md), start blank or adapt the full 180-row early-phase reference. Editable records and complete JSON, CSV and print exports, even when filtering. |
 | Existing browser tools/references | Tracker, continuity, coverage wiki, playbook and vaccine learning companion retain their browser workflows. The integrated eCRF apps accept user CSVs with guided mappings and session-local downloads. Their original evaluation remains a read-only reference. |
 
 Shared accounts, schedules, connected feeds and email are optional service connections. They need a chosen host or provider; opening this toolkit does not provision a client deployment or send messages. The desktop toolkit remains an optional reproduction path.
@@ -29,7 +29,7 @@ LOCALMIND model loading is a separate explicit action. WebLLM 0.2.87 is bundled 
 
 ## Scientific and software boundaries
 
-Canonical R/Python providers and numerical functions are reused. The browser adapters handle inputs, execution and export; they do not replace the statistical methods with JavaScript approximations. Method scenarios and their stated exploratory scope remain intact. Full reports retain assumptions, missingness, exclusions, diagnostics and software versions. Native SAS code remains unexecuted reference material.
+The [study import](planner/README.md) adds JavaScript planning calculations and descriptive summaries with a separate native R option. The original workspaces reuse their canonical R/Python providers and numerical functions. The browser adapters handle inputs, execution and export; they do not replace the statistical methods with JavaScript approximations. Method scenarios and their stated exploratory scope remain intact. Full reports retain assumptions, missingness, exclusions, diagnostics and software versions. Native SAS code remains unexecuted reference material.
 
 Browser QC includes real Chromium/WebAssembly execution, native-versus-browser numerical comparisons, invalid inputs, reset/stale-result behavior, exports, themes and responsive layouts. The [QC report](../QC_REPORT.md) records the completed release evidence and limitations. Desktop Chromium is the main tested R path. Existing launch pages retain explicit Safari/WebKit startup failure handling. Large simulation and seeded-defect runs can take many minutes; computation requires an open tab.
 
