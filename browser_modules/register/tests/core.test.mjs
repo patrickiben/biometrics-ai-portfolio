@@ -5,7 +5,7 @@ import {normalize,documentFor,csvFor,parseCSV,parseFile,fields,legacy,safeCell} 
 const starter=JSON.parse(await readFile(new URL('../../../biostat_pipeline/_register.json',import.meta.url),'utf8'));
 const state=normalize(starter);
 test('every canonical record and every original field survive JSON and CSV',()=>{
- assert.ok(state.rows.length>=132);assert.equal(state.rows.length,starter.length);assert.equal(state.study,'');
+ assert.equal(state.rows.length,180);assert.equal(state.rows.length,starter.length);assert.equal(state.study,'');
  starter.forEach((row,i)=>Object.entries(row).forEach(([key,value])=>assert.equal(state.rows[i][key],value)));
  assert.ok(state.rows.every(r=>r.status==='Not started'));
  assert.deepEqual(normalize(documentFor(state)),state);assert.deepEqual(parseCSV(csvFor(state)),state);

@@ -70,3 +70,16 @@ export function parseCSV(input){
  return normalize({schema:1,kind:'toolkit-pipeline-register',study,rows:records});
 }
 export function parseFile(text,name){if(new TextEncoder().encode(text).length>maxBytes)throw Error('The import exceeds 20 MiB.');return name.toLowerCase().endsWith('.csv')?parseCSV(text):normalize(JSON.parse(text));}
+
+// Keep ordinary JSON and CSV handling independent of the additional study methods.
+export async function importFile(text,name){
+ if(name.toLowerCase().endsWith('.csv'))return parseFile(text,name);
+ if(new TextEncoder().encode(text).length>maxBytes)throw Error('The import exceeds 20 MiB.');
+ const doc=JSON.parse(text);
+ if(doc?.kind!=='toolkit-study-plan')return normalize(doc);
+ const {compile}=await import('../planner/study.mjs');
+ const result=normalize(compile(doc));
+ if(new TextEncoder().encode(JSON.stringify(documentFor(result),null,2)+'\n').length>maxBytes)
+  throw Error('The resulting register would exceed 20 MiB. Split the study specification.');
+ return result;
+}

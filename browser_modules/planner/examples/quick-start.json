@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "toolkit-study-plan",
+  "study": "My study",
+  "phases": "Ia/Ib/IIa/IIb/III/IV",
+  "areas": [
+    "neurology",
+    "rare"
+  ],
+  "authorities": [
+    "fda",
+    "ema",
+    {
+      "id": "custom",
+      "name": "Additional national authority"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "toolkit-study-plan",
+  "study": "Synthetic diagnostic accuracy study",
+  "product": "Triage assay with a locked threshold",
+  "areas": [
+    "infectious",
+    {
+      "id": "custom",
+      "name": "Local point-of-care diagnostics",
+      "note": "Report invalid tests separately, including repeat attempts."
+    }
+  ],
+  "authorities": [
+    {
+      "id": "custom",
+      "name": "Local device authority",
+      "source": "Record the current primary document, section and effective date.",
+      "note": "Confirm device classification, reference standard and local performance requirements."
+    }
+  ],
+  "stages": [
+    {
+      "label": "Not applicable",
+      "design": "diagnostic",
+      "endpoint": "accuracy",
+      "objective": "Assess diagnostic performance at the prespecified cutoff.",
+      "variable": "Index result and reference result for the same visit.",
+      "summary": "Sensitivity and specificity with intervals.",
+      "sensitivity": "Investigate partial verification and handling of indeterminate results."
+    }
+  ]
+}

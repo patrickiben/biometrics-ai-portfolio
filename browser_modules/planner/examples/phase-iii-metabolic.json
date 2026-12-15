@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "toolkit-study-plan",
+  "study": "Synthetic metabolic outcomes",
+  "product": "Add-on therapy",
+  "areas": [
+    "endocrine",
+    "metabolic"
+  ],
+  "authorities": [
+    "pmda",
+    "ema",
+    "fda"
+  ],
+  "features": [
+    "superiority",
+    "regional"
+  ],
+  "stages": [
+    {
+      "label": "IIIa",
+      "design": "parallel",
+      "endpoint": "continuous",
+      "objective": "Quantify glycemic change at week 24.",
+      "population": "Randomized adults receiving background therapy.",
+      "treatment": "Add-on A versus comparator B.",
+      "variable": "Week 24 HbA1c change from baseline in percentage points.",
+      "ice": "Keep post-rescue measurements for the treatment-policy question.",
+      "summary": "Mean change A minus mean change B.",
+      "sensitivity": "Plan baseline adjustment and missing data sensitivity analyses. Raw means are descriptive.",
+      "sizing": {
+        "target": "0.20",
+        "alternative": "0.15",
+        "sd": "1",
+        "yield": 90
+      },
+      "comparison": {
+        "independent": true,
+        "inputs": {
+          "nA": 200,
+          "meanA": -0.9,
+          "sdA": 1,
+          "nB": 200,
+          "meanB": -0.6,
+          "sdB": 1
+        }
+      }
+    }
+  ]
+}

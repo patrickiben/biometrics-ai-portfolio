@@ -27,6 +27,11 @@ jobs:
           r-version: '4.6.0'
       - name: Install R dependency for independent guided-preview verification
         run: Rscript -e 'if (!requireNamespace("jsonlite", quietly=TRUE)) install.packages("jsonlite", repos="https://cloud.r-project.org"); stopifnot(requireNamespace("jsonlite", quietly=TRUE))'
+      - name: Check participant-level outcome methods and rejection cases
+        if: runner.os == 'Linux'
+        run: |
+          Rscript -e 'if (!requireNamespace("survival", quietly=TRUE)) install.packages("survival", repos="https://cloud.r-project.org")'
+          Rscript --vanilla browser_modules/planner/native/test.R "$RUNNER_TEMP/study-r"
       - name: Check private-project source inventory
         run: python toolkit_launcher/source_inventory.py --check
       - name: Check local API, private files, job lifecycle and native R adapters
@@ -160,6 +165,14 @@ jobs:
         run: |
           npm ci --prefix tools/browser-qc
           tools/browser-qc/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check study calculations, register compatibility and imports
+        env:
+          NODE_PATH: ${{ github.workspace }}/tools/browser-qc/node_modules
+        run: |
+          node browser_modules/planner/reference.mjs --check
+          node --test browser_modules/planner/tests/*.test.mjs browser_modules/register/tests/core.test.mjs
+          node browser_modules/planner/tests/convert.mjs "$RUNNER_TEMP/study-files"
+          node browser_modules/planner/tests/browser.cjs "$RUNNER_TEMP/study-browser"
       - name: Check theme generation regressions
         run: python -m unittest discover -s tools/tests -v
       - name: Exercise every page in both themes and test portable tools
