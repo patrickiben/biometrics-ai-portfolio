@@ -4,6 +4,7 @@
   "files": [
     ".gitattributes",
     ".github/pages/browser_assets.py",
+    ".github/pages/browser_repository.R",
     ".github/pages/build_site.R",
     ".github/pages/check_browser_probes.R",
     ".github/pages/install_browser_dependencies.R",
