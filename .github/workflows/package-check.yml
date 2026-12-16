@@ -41,6 +41,8 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: tools/browser-qc/package-lock.json
+      - name: Independently check adaptive and cluster calculations in R
+        run: Rscript --vanilla browser_modules/planner/native/test-designs.R "${{ runner.temp }}/design-checks"
       - name: Install browser checks
         run: npm ci --prefix tools/browser-qc
       - name: Install Chromium with Linux system dependencies

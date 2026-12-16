@@ -6,6 +6,9 @@ Use the [deliverables register](../register/index.html) for a single study, a co
 
 | Study question | Ready for the original register | Editable assumptions for this version |
 |---|---|---|
+| Where are the group-sequential efficacy and futility boundaries? | [15 records](ready/sequential-survival.json) | [Three survival looks](examples/sequential-survival.json) |
+| How does response-adaptive allocation change enrollment and power? | [17 records](ready/adaptive-response.json) | [Two binary cohorts](examples/adaptive-response.json) |
+| How do clinic size and correlation affect precision and inference? | [14 records](ready/cluster-clinics.json) | [Unequal clusters](examples/cluster-clinics.json) |
 | Which decisions and handoffs connect Ia through IV? | [47 records](ready/quick-start.json) | [Six-part outline](examples/quick-start.json) |
 | How many responses would justify further study? How many events might a later trial need? | [38 records](ready/oncology-ib-iia-iii-iv.json) | [Oncology Ib, IIa, III and IV](examples/oncology-ib-iia-iii-iv.json) |
 | Could missing responses change the direction of a treatment difference? | [26 records](ready/respiratory-iib-iii.json) | [Respiratory IIb/III](examples/respiratory-iib-iii.json) |
@@ -14,6 +17,8 @@ Use the [deliverables register](../register/index.html) for a single study, a co
 | How should indeterminate tests and local device requirements be reviewed? | [14 records](ready/device-unphased.json) | [Unphased diagnostic study](examples/device-unphased.json) |
 
 **To change the math**, edit the right-hand file and import it again. Search for `SIZE` for assumptions and sample size, `COMPARE` for aggregate outcomes, `EST` for estimands, `LINK` for transitions, or `RA-` for local questions. The resulting register is a snapshot. Editing its text does not recalculate numbers. Keep the source file with the register, and reconcile any manually edited rows before replacing a register. CSV protects formula-like text with a leading apostrophe. Use JSON for exact interchange.
+
+See [adaptive and cluster-randomized methods](DESIGNS.md) for inputs, decision rules, assumptions, participant-level R analysis and simulation checks. Each of these three methods uses its own study-part object. A study-level feature alone does not change a calculation.
 
 ## Starting from a protocol
 
@@ -58,7 +63,7 @@ For each part, record `objective`, `population`, `treatment`, `variable`, `ice` 
 
 For an authority supply a code or an object such as `{"id":"pmda","source":"Document, section, version and date","note":"Local advice and open questions"}`. For any other authority or area use `{"id":"custom","name":"Local name","note":"Question to resolve"}`. Record a source for custom authorities as well. Multiple authorities add a separate reconciliation task. Check current local requirements for the product, country and procedure. [ICH E17](https://www.fda.gov/files/drugs/published/E17-General-Principles-for-Planning-and-Design-of-Multi-Regional-Clinical-Trials.pdf) discusses multiregional trial planning. No import establishes compliance or approval.
 
-## Five sizing calculations
+## Five fixed-design sizing calculations
 
 All sizing fields are optional as a group. Once a scenario is specified, supply `target`, `yield` and any required model inputs. `alternative` changes only the target. Use percentages on the 0 to 100 scale for risks, evaluability and event yield. A hazard ratio is a ratio. Use decimal notation. Planning estimates round up, with a software ceiling of one billion total participants.
 

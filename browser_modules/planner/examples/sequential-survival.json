@@ -1,0 +1,45 @@
+{
+  "kind": "toolkit-study-plan",
+  "schema": 1,
+  "study": "Synthetic sequential survival study",
+  "areas": [
+    "cardiovascular"
+  ],
+  "features": [
+    "interim",
+    "superiority"
+  ],
+  "authorities": [
+    "ema"
+  ],
+  "stages": [
+    {
+      "label": "III",
+      "design": "parallel",
+      "endpoint": "survival",
+      "objective": "Evaluate efficacy at three prespecified event counts.",
+      "variable": "Time to first event from randomization",
+      "treatment": "A versus B with equal allocation",
+      "summary": "Hazard ratio below one favors A",
+      "sequential": {
+        "looks": [
+          120,
+          240,
+          400
+        ],
+        "hr": 0.75,
+        "alpha": 0.025,
+        "spending": "obf",
+        "futility": [
+          -0.5,
+          0
+        ],
+        "observedZ": [
+          0.8,
+          1.7,
+          2.25
+        ]
+      }
+    }
+  ]
+}

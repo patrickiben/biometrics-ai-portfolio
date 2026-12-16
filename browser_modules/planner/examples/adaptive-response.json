@@ -1,0 +1,47 @@
+{
+  "kind": "toolkit-study-plan",
+  "schema": 1,
+  "study": "Synthetic response-adaptive trial",
+  "areas": [
+    "oncology"
+  ],
+  "features": [
+    "adaptive",
+    "superiority"
+  ],
+  "authorities": [
+    "fda",
+    "ema"
+  ],
+  "stages": [
+    {
+      "label": "IIb",
+      "design": "parallel",
+      "endpoint": "binary",
+      "objective": "Compare two regimens with a prespecified change in randomization after all first-cohort responses.",
+      "variable": "Response by week 8, higher is better",
+      "treatment": "Regimen A versus regimen B",
+      "summary": "One-sided combination test in independent cohorts",
+      "adaptive": {
+        "firstPerArm": 20,
+        "secondTotal": 60,
+        "threshold": 0.15,
+        "rateA": 0.55,
+        "rateB": 0.3,
+        "alpha": 0.025,
+        "seed": 1729,
+        "replicates": 20000,
+        "observed": {
+          "firstA": 11,
+          "firstB": 6,
+          "second": {
+            "nA": 40,
+            "nB": 20,
+            "eventsA": 21,
+            "eventsB": 7
+          }
+        }
+      }
+    }
+  ]
+}

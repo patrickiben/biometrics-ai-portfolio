@@ -1,0 +1,82 @@
+{
+  "kind": "toolkit-study-plan",
+  "schema": 1,
+  "study": "Synthetic cluster-randomized clinic study",
+  "areas": [
+    "respiratory"
+  ],
+  "features": [
+    "pragmatic"
+  ],
+  "authorities": [
+    "mhra"
+  ],
+  "stages": [
+    {
+      "label": "IIIb",
+      "design": "cluster",
+      "endpoint": "binary",
+      "objective": "Plan precision and compare the average clinic response.",
+      "variable": "Controlled symptoms by week 12",
+      "treatment": "Clinic strategy A versus B",
+      "summary": "Equal weight for each clinic, percentage-point difference",
+      "sensitivity": "Repeat planning with a higher ICC. The small observed example illustrates the calculation only.",
+      "cluster": {
+        "sizes": [
+          10,
+          20,
+          30
+        ],
+        "icc": 0.05,
+        "sensitivityICC": 0.12,
+        "halfWidth": 8,
+        "observed": {
+          "A": [
+            {
+              "id": "A1",
+              "n": 10,
+              "events": 8
+            },
+            {
+              "id": "A2",
+              "n": 20,
+              "events": 10
+            },
+            {
+              "id": "A3",
+              "n": 30,
+              "events": 18
+            },
+            {
+              "id": "A4",
+              "n": 10,
+              "events": 7
+            }
+          ],
+          "B": [
+            {
+              "id": "B1",
+              "n": 20,
+              "events": 8
+            },
+            {
+              "id": "B2",
+              "n": 10,
+              "events": 6
+            },
+            {
+              "id": "B3",
+              "n": 30,
+              "events": 15
+            },
+            {
+              "id": "B4",
+              "n": 20,
+              "events": 6
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

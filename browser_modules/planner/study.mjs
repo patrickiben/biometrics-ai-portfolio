@@ -3,6 +3,9 @@ import * as P from './planning.mjs';
 import * as C from './context.mjs';
 import * as S from './sizing.mjs';
 import {compute,methods} from './outcomes.mjs';
+import {sequential} from './sequential.mjs';
+import {adaptive} from './adaptive.mjs';
+import {clusterPlan} from './cluster.mjs';
 
 function record(value,where) {
   if(!value || typeof value!=='object' || Array.isArray(value))throw Error('Expected an object for '+where+'.');
@@ -30,9 +33,23 @@ function context(key,input) {
 
 function stage(input) {
   if(typeof input==='string')return P.stage(input);
-  const {label,comparison,sizing={},...spec}=record(input,'study part');
+  const {label,comparison,sizing={},cluster,sequential,adaptive,...spec}=record(input,'study part');
   if(typeof label!=='string')throw Error('Give each part a protocol label.');
   return {...P.stage(label),...spec,sizing:{...S.blank(),...values(sizing,'sizing')}};
+}
+
+function specialized(part,s) {
+  const keys=['cluster','sequential','adaptive'].filter(k=>Object.hasOwn(part,k));
+  if(!keys.length)return;
+  if(keys.length!==1 || Object.hasOwn(part,'comparison') || Object.hasOwn(part,'sizing'))
+    throw Error('Choose one specialized method per part without fixed-design sizing or comparison.');
+  const key=keys[0],input=record(part[key],key);
+  if(s.design!==(key==='cluster'?'cluster':'parallel') || (key==='adaptive'&&s.endpoint!=='binary'))
+    throw Error('The specialized calculation does not match the design or endpoint.');
+  const inputs=JSON.stringify(input);
+  if(inputs.length>80000)throw Error('Use the local workflow for larger analysis inputs.');
+  const result={cluster:clusterPlan,sequential,adaptive}[key](input,s.endpoint);
+  return {...result,inputs:key+' = '+inputs};
 }
 
 function compare(s,comparison,i) {
@@ -70,13 +87,24 @@ export function compile(document) {
     areas:list(areas,'areas').map(x=>context('areas',x)),
     authorities:list(authorities,'authorities').map(x=>context('authorities',x))});
   const calculations=[];
+  const designs=new Map();
   for(const [i,s] of plan.stages.entries()){
     try {
       S.scenario(s); // Reject incomplete or mismatched numeric specifications before replacement.
+      const model=specialized(parts[i],s);
+      if(model)designs.set('P'+(i+1)+'-SIZE',model);
       if(Object.hasOwn(parts[i],'comparison'))calculations.push(compare(s,parts[i].comparison,i));
     } catch(e){throw Error('Part '+(i+1)+' · '+e.message);}
   }
   const result=P.register(plan);
+  for(const row of result.rows){
+    const model=designs.get(row.id);
+    if(model)Object.assign(row,{
+      type:'Design-specific calculation',deliverable:model.title,description:model.report,
+      inputs:model.inputs,notes:model.notes,outputs:'Reproducible design and analysis summary',
+      qc:'Verify assumptions, stopping or allocation rules, uncertainty and operating characteristics against the protocol before use.'
+    });
+  }
   result.rows.push(...calculations);
   return result;
 }

@@ -4,6 +4,8 @@ Open-source tools, templates and worked examples for **biostatistics consultants
 
 **[Study planning and outcome calculations](browser_modules/planner/README.md)** · [Phase, therapeutic area and regulatory reference](browser_modules/planner/REFERENCE.md) · [Participant-level R analyses](browser_modules/planner/native/README.md)
 
+[Adaptive and cluster-randomized studies](browser_modules/planner/DESIGNS.md) include worked examples for group-sequential monitoring, changing allocation after an interim response assessment and analyzing trials that randomize whole clinics.
+
 Use **Import JSON or CSV** in the [deliverables register](https://patrickiben.github.io/biometrics-ai-portfolio/browser_modules/register/index.html) with a [ready-made oncology register](browser_modules/planner/ready/oncology-ib-iia-iii-iv.json). In this checkout the same control also accepts [editable study specifications](browser_modules/planner/examples/quick-start.json). Change the assumptions and reimport to calculate single-arm response rules, sample size, event targets and unadjusted outcome differences. Each method has a defined scope. Regional review prompts require local verification.
 
 **[Choose your task and get started](https://patrickiben.github.io/biometrics-ai-portfolio/GET_STARTED.html)** · [Home](https://patrickiben.github.io/biometrics-ai-portfolio/index.html) · [Full library](https://patrickiben.github.io/biometrics-ai-portfolio/START_HERE.html)

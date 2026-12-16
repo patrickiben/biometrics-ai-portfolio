@@ -39,11 +39,27 @@ const server=http.createServer((req,res)=>{
       await q('#starter').focus();
       await page.keyboard.press('Enter');
       await page.getByText('180 of 180 rows',{exact:true}).waitFor();
-      for(const name of fs.readdirSync(path.join(source,'examples')).filter(n=>n.endsWith('.json'))){
+      const examples=fs.readdirSync(path.join(source,'examples')).filter(n=>n.endsWith('.json'));
+      for(const name of examples){
         const expected=JSON.parse(fs.readFileSync(path.join(source,'ready',name),'utf8'));
         await q('#import').setInputFiles(path.join(source,'examples',name));
         await page.waitForFunction(s=>document.getElementById('study').value===s,expected.study);
         assert.equal(await q('#count').innerText(),expected.rows.length+' of '+expected.rows.length+' rows');
+        const designResults={
+          'cluster-clinics.json':/36 clusters and 720 evaluable participants per arm/,
+          'adaptive-response.json':/Fisher combination p = 0\.081086461/,
+          'sequential-survival.json':/Power 81\.098668%/
+        };
+        if(designResults[name]){
+          await q('[data-id="P1-SIZE"]').click();
+          assert.match(await q('#row-description').inputValue(),designResults[name]);
+          const invalid=JSON.parse(fs.readFileSync(path.join(source,'examples',name)));
+          invalid.stages[0].sizing={target:12,yield:90};
+          await q('#import').setInputFiles({name:'mixed.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(invalid))});
+          await q('#error').waitFor();
+          assert.match(await q('#error').innerText(),/Part 1/);
+          assert.equal(await q('#study').inputValue(),expected.study);
+        }
         if(name.startsWith('oncology')){
           await q('[data-id="P2-SIZE"]').click();
           assert.match(await q('#row-description').inputValue(),/At least 6 responses in 25/);
@@ -71,7 +87,7 @@ const server=http.createServer((req,res)=>{
         assert.equal(await q('#records button').count(),expected.rows.length);
       }
       await ctx.close();
-      console.log(width,scheme,'six studies, failures, filtered download and legacy imports passed');
+      console.log(width,scheme,examples.length,'studies, failures, filtered download and legacy imports passed');
     }
     assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   }finally{await browser.close();}

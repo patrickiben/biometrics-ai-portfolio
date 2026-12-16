@@ -1,5 +1,7 @@
 # Compare two independent arms in R
 
+For group-sequential simulations, response-adaptive allocation and testing, or cluster-randomized precision and participant analysis, use the [design-specific R functions and examples](../DESIGNS.md#local-r-analysis-and-verification).
+
 Use [analysis.R](analysis.R) for one prespecified outcome from an analysis-ready participant file. Decide which participants, visit, units, event definition and treatment groups belong in the comparison before preparing the CSV. Keep the input, command, analysis script and results together in an approved private location outside this repository.
 
 ## Run one comparison
