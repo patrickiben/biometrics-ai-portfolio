@@ -140,3 +140,13 @@ img,video,canvas{max-width:100%;height:auto}pre{max-width:100%;overflow:auto}cod
 /* Keep each status badge together when a card heading wraps. */
 .card h3 .pill{display:inline-block;white-space:nowrap}
 @media(max-width:700px){.card h3 .pill{display:block;width:max-content;max-width:100%;margin:6px 0 4px}}
+
+/* Tutorial and practice links on Home and Get started. */
+.learn-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 19px;margin:14px 0 -6px;font:500 14px/1.4 var(--sans)}
+.learn-links a{display:inline-flex;align-items:center;gap:7px;min-height:36px;color:var(--accent)}
+.learn-links small{font:12px var(--mono);color:var(--muted)}
+.learn-links a:hover,.learn-links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.learn-links a+a{border-left:1px solid var(--line-2);padding-left:19px}
+@media(max-width:1020px){.learn-links{gap:0 18px}.learn-links a+a{border:0;padding:0}.learn-links a{min-height:44px}}
+@media(max-width:570px){.learn-links{display:grid;grid-template-columns:1fr auto;gap:0 6px}.learn-links a:first-child{grid-column:1/-1}.learn-links a{font-size:14px}.learn-links small{font-size:11px}}
+@media(max-width:375px){.learn-links{display:flex}}
