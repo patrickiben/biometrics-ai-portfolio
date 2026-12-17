@@ -1,5 +1,7 @@
 # Trial biostatistics toolkit
 
+[Phase I to IV tutorial on YouTube](https://youtu.be/yfhggtwq2B0) · [User’s Guide (PDF)](https://patrickiben.github.io/patrickiben/biostatistics/practice/pdf/Trial_Biostatistics_Users_Guide.pdf)
+
 Open-source tools, templates and worked examples for **biostatistics consultants and employees** across study planning, programming, operations and reporting. Plan exploratory, confirmatory and postmarketing studies, combined phases, extensions and studies without a drug phase. The original clinical pharmacology and vaccine examples retain their study-specific methods.
 
 **[Study planning and outcome calculations](browser_modules/planner/README.md)** · [Phase, therapeutic area and regulatory reference](browser_modules/planner/REFERENCE.md) · [Participant-level R analyses](browser_modules/planner/native/README.md)
