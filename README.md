@@ -1,8 +1,20 @@
 # Trial biostatistics toolkit
 
-[Phase I to IV tutorial on YouTube](https://youtu.be/yfhggtwq2B0) · [User’s Guide (PDF)](https://patrickiben.github.io/patrickiben/biostatistics/practice/pdf/Trial_Biostatistics_Users_Guide.pdf)
+[Phase I to IV tutorial on YouTube](https://youtu.be/yfhggtwq2B0) · [Search the transcript](https://patrickiben.github.io/patrickiben/biostatistics/) · [Interactive workbook](https://patrickiben.github.io/patrickiben/biostatistics/practice/) · [User’s Guide (PDF)](https://patrickiben.github.io/patrickiben/biostatistics/practice/pdf/Trial_Biostatistics_Users_Guide.pdf)
 
-Open-source tools, templates and worked examples for **biostatistics consultants and employees** across study planning, programming, operations and reporting. Plan exploratory, confirmatory and postmarketing studies, combined phases, extensions and studies without a drug phase. The original clinical pharmacology and vaccine examples retain their study-specific methods.
+How does a randomization schedule become a table in a clinical study report? **Follow [SIMBE01](https://patrickiben.github.io/biometrics-ai-portfolio/study/), a synthetic crossover study of 40 participants.** Trace a comparison of two tablets through study design, analysis datasets, bioequivalence testing, quality checks and report writing. [Run all six stages in the browser](https://patrickiben.github.io/biometrics-ai-portfolio/apps/methods/?module=study) or regenerate the study with one R script.
+
+**What would the checks catch?** The [seeded defect experiment](validation_harness/teeth/results/summary.json) puts that question to the toolkit. Of 18 selected cases, the checks caught 15. One made no difference on the supplied data and two did not apply. These examples show how to examine the software before deciding whether a method fits a study.
+
+## Choose a starting point
+
+**[Choose your task and get started](https://patrickiben.github.io/biometrics-ai-portfolio/GET_STARTED.html)** · [Home](https://patrickiben.github.io/biometrics-ai-portfolio/index.html) · [Full library](https://patrickiben.github.io/biometrics-ai-portfolio/START_HERE.html)
+
+**[Point-and-click setup for the whole toolkit](https://patrickiben.github.io/biometrics-ai-portfolio/TOOLKIT_SETUP.html)** · [Control panel and module catalog](https://patrickiben.github.io/biometrics-ai-portfolio/toolkit_launcher/index.html) · [Download the complete ZIP](https://github.com/patrickiben/biometrics-ai-portfolio/archive/refs/heads/main.zip)
+
+## Plan a study
+
+The toolkit’s 23 browser modules cover planning, programming, monitoring and reporting. The planning tools span Phases I–IV, combined phases, extensions and studies without a drug phase. The clinical pharmacology and vaccine examples retain their study-specific methods.
 
 **[Study planning and outcome calculations](browser_modules/planner/README.md)** · [Phase, therapeutic area and regulatory reference](browser_modules/planner/REFERENCE.md) · [Participant-level R analyses](browser_modules/planner/native/README.md)
 
@@ -10,9 +22,7 @@ Open-source tools, templates and worked examples for **biostatistics consultants
 
 Use **Import JSON or CSV** in the [deliverables register](https://patrickiben.github.io/biometrics-ai-portfolio/browser_modules/register/index.html) with a [ready-made oncology register](browser_modules/planner/ready/oncology-ib-iia-iii-iv.json). In this checkout the same control also accepts [editable study specifications](browser_modules/planner/examples/quick-start.json). Change the assumptions and reimport to calculate single-arm response rules, sample size, event targets and unadjusted outcome differences. Each method has a defined scope. Regional review prompts require local verification.
 
-**[Choose your task and get started](https://patrickiben.github.io/biometrics-ai-portfolio/GET_STARTED.html)** · [Home](https://patrickiben.github.io/biometrics-ai-portfolio/index.html) · [Full library](https://patrickiben.github.io/biometrics-ai-portfolio/START_HERE.html)
-
-**[Point-and-click setup for the whole toolkit](https://patrickiben.github.io/biometrics-ai-portfolio/TOOLKIT_SETUP.html)** · [Control panel and module catalog](https://patrickiben.github.io/biometrics-ai-portfolio/toolkit_launcher/index.html) · [Download the complete ZIP](https://github.com/patrickiben/biometrics-ai-portfolio/archive/refs/heads/main.zip)
+## Work in the browser or on your desktop
 
 **[Open the browser catalog](https://patrickiben.github.io/biometrics-ai-portfolio/toolkit_launcher/index.html).** All 23 modules have browser entry points. Core study setup and analyses require no local R, Python, account or toolkit download. Operational apps accept mapped CSVs; the analysis workspace covers the 221 R TLF programs, eight monitoring checks, aggregate AE/PK interpretation and LOCALMIND review. Vaccine analyses and learning, method simulations, the fixed worked study, validation gates, seeded defects and an editable deliverables register are also available through browser controls. Reference pages keep their documented scope.
 
