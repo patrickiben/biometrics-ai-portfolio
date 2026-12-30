@@ -12,8 +12,16 @@
 
 const $ = (id) => document.getElementById(id);
 const absolute = (path) => new URL(path, document.baseURI).href;
-const RETRY_NOTICE = "Check your connection and reload this page. Uploads and results are held only in this tab, so download results before reloading.";
+const RETRY_NOTICE = "Check your connection before retrying. Reloading clears uploads and results in this tab.";
 let settled = false;
+let progressTimer, recoveryTimer, renderObserver;
+
+function finishStartup() {
+  settled = true;
+  clearTimeout(progressTimer);
+  clearTimeout(recoveryTimer);
+  renderObserver?.disconnect();
+}
 
 // stlite 1.12.0 exposes Streamlit's host messaging through mount({hostConfig}). The pinned
 // frontend accepts SET_CUSTOM_THEME_CONFIG v1 only from a trusted allowed origin. Update
@@ -40,7 +48,7 @@ function setStep(text) {
 
 function ready() {
   if (settled) return;
-  settled = true;
+  finishStartup();
   $("boot").hidden = true;
   document.body.classList.add("app-ready");
   syncAppTheme();
@@ -136,15 +144,25 @@ function brief(err) {
   return pick.length > 200 ? `${pick.slice(0, 197)}...` : pick;
 }
 
-function fail(reason) {
+function offerRetry(reason) {
   if (settled) return;
-  settled = true;
-  document.body.classList.add("app-failed");
-  $("boot-text").textContent = "The app could not start in this browser.";
-  $("boot-step").textContent = "The screenshot below shows its results on the bundled synthetic data.";
   const box = $("boot-error");
   box.textContent = `${reason} ${RETRY_NOTICE}`;
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Reload to retry";
+  retry.addEventListener("click", () => location.reload());
+  box.append(retry);
   box.hidden = false;
+}
+
+function fail(reason) {
+  if (settled) return;
+  offerRetry(reason);
+  finishStartup();
+  document.body.classList.add("app-failed");
+  $("boot-text").textContent = "The app could not start in this browser.";
+  $("boot-step").textContent = "The image below is an earlier synthetic example.";
 }
 
 // Pyodide 314 runs Python in a module worker (Chrome 80+, Safari 15+, Firefox 114+).
@@ -161,16 +179,28 @@ function supportsModuleWorkers() {
   return asked;
 }
 
-// The app is up once its first render reaches the page (its title). The timer is a backstop so the
-// notice never stays over a live app; it starts when Python reports it has loaded.
+// A slow download or render must not expose an empty app. Offer a manual retry,
+// but keep listening so a late render can still finish without a reload.
+function watchStartup(ms) {
+  if (settled || !$("boot-error").hidden) return;
+  clearTimeout(recoveryTimer);
+  recoveryTimer = setTimeout(() => {
+    clearTimeout(progressTimer);
+    offerRetry("The app is taking longer than expected. You can keep waiting.");
+  }, ms);
+}
+
 function waitForFirstRender(root) {
-  const rendered = () => root.querySelector('[data-testid="stMain"] h1, [data-testid="stHeading"]');
-  const observer = new MutationObserver(() => {
-    if (rendered()) { observer.disconnect(); ready(); }
-  });
-  observer.observe(root, { childList: true, subtree: true });
-  if (rendered()) { observer.disconnect(); ready(); }
-  return (ms) => setTimeout(() => { observer.disconnect(); ready(); }, ms);
+  const inspect = () => {
+    if (root.querySelector('[data-testid="stException"]')) {
+      fail("The app reported an error before the form opened.");
+    } else if (root.querySelector('[data-testid="stMain"] h1, [data-testid="stHeading"]')) {
+      ready();
+    }
+  };
+  renderObserver = new MutationObserver(inspect);
+  renderObserver.observe(root, { childList: true, subtree: true });
+  inspect();
 }
 
 async function main() {
@@ -178,7 +208,8 @@ async function main() {
   if (typeof WebAssembly !== "object" || !supportsModuleWorkers()) {
     return fail("It needs WebAssembly and module workers, which this browser does not provide; a current Chrome, Edge, Firefox or Safari does.");
   }
-  setTimeout(() => setStep("Still starting. On a slow connection or an older device the first visit can take a minute or more."), 45000);
+  progressTimer = setTimeout(() => setStep("Still starting. On a slow connection or an older device the first visit can take a minute or more."), 45000);
+  watchStartup(180000);
 
   let stlite;
   try {
@@ -226,16 +257,14 @@ async function main() {
 
   // The kernel's load events are not part of stlite's documented API, so each use is guarded; without
   // them the notice simply stays up until the first render.
-  const backstop = waitForFirstRender(root);
+  waitForFirstRender(root);
   const kernel = controller && controller._kernel;
   if (kernel && typeof kernel.addEventListener === "function") {
     kernel.addEventListener("loadProgress", (e) => setStep(String((e && e.detail) || "")));
     kernel.addEventListener("loadError", (e) => {
       fail(`Python failed to start (${brief(e && e.detail)}).`);
     });
-    kernel.addEventListener("loadFinished", () => { setStep("Running the app."); backstop(20000); });
-  } else {
-    backstop(180000);
+    kernel.addEventListener("loadFinished", () => { setStep("Running the app."); watchStartup(20000); });
   }
 }
 

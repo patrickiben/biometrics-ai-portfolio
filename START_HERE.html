@@ -6,6 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trial biostatistics toolkit | Full library</title>
 <link rel="stylesheet" href="site.css">
+<style>
+/* Leave room for the sticky navigation. Let it scroll away when it wraps. */
+html { scroll-padding-top: 5rem; }
+@media (max-width: 72rem), (max-height: 34rem) {
+  .top { position: static; }
+  html { scroll-padding-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.hero .learn-links { display: flex; gap: 0 20px; }
+.pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pkg { display: flex; flex-direction: column; align-items: flex-start; }
+.pkg .btn { margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; }
+.links a, .top .nav a { font-size: 12px; padding-block: 8px; }
+@media (max-width: 700px) {
+  .links a, .top .nav a, .hero .learn-links a { min-height: 44px; padding-block: 11px; }
+}
+</style>
 <!-- toolkit-theme:start -->
 <style id="toolkit-legacy-theme">
 /* assets/theme/tokens.css: the portfolio's design tokens, the single source of every color.
@@ -268,24 +285,29 @@ html[data-theme] .top b{white-space:normal}
 <body>
 <div class="top">
   <b>Trial biostatistics toolkit</b>
-  <div class="nav">
+  <nav class="nav" aria-label="Toolkit navigation">
     <a href="index.html">Home</a><a href="#ops">Operations</a><a href="#monitor">Monitoring</a>
     <a href="#deliver">Deliverables</a><a href="#dash">Dashboards</a>
-  </div>
+  </nav>
 </div>
 <div class="wrap">
   <header class="hero">
     <div class="eyebrow">Full library · every tool on one page</div>
     <h1>The full toolkit</h1>
     <p class="sub">Every tool, template and worked example for biostatistics consultants and employees, organized by task. Browser demos use synthetic data. Local R/Python tools and optional shared tracker hosting support further adaptation; each module lists its inputs and limits. <a href="TOOLKIT_SETUP.html">Set up the complete toolkit with the point-and-click control panel</a>, or <a href="GET_STARTED.html">choose your task</a>.</p>
+    <nav class="learn-links" aria-label="Browser tools">
+      <a href="apps/methods/?module=study">Run the SIMBE01 study</a>
+      <a href="browser_modules/register/index.html">Open the deliverables register</a>
+      <a href="ecrf_pipeline/docs/index.html#apps">Choose an eCRF tool</a>
+    </nav>
   </header>
 
   <div class="firstbox"><b>Browser-first toolkit:</b> <a href="toolkit_launcher/index.html">Open any of the 23 modules</a> with no local R, Python or toolkit installation for core workflows. Guided study inputs, R execution, complete exports and optional service connections. <a href="TOOLKIT_SETUP.html">Workflow, compatibility and scope</a>.</div>
 
-  <h2>Curated packages</h2>
+  <h2>Toolkit by role</h2>
   <div class="pkgs">
-    <div class="pkg"><h3>Operations</h3><p>Reusable monitoring, coverage and deliverables tracking, with synthetic examples and documented setup.</p><a class="btn" href="#ops">View →</a></div>
-    <div class="pkg"><h3>Biostatistician</h3><p>The hands-on build: TLF libraries, a worked study, the interpretation drafter, the pipeline, the lifecycle sandbox and the validation harness.</p><a class="btn" href="#deliver">View →</a></div>
+    <div class="pkg"><h3>Operations</h3><p>Reusable monitoring, coverage and deliverables tracking, with synthetic examples and documented setup.</p><a class="btn" href="#ops">View operations →</a></div>
+    <div class="pkg"><h3>Biostatistician</h3><p>The hands-on build: TLF libraries, a worked study, the interpretation drafter, the pipeline, the lifecycle sandbox and the validation harness.</p><a class="btn" href="#deliver">View deliverables →</a></div>
   </div>
 
 

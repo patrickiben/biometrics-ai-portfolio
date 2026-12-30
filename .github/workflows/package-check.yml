@@ -25,12 +25,20 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: '4.6.0'
-      - name: Install R dependency for independent guided-preview verification
-        run: Rscript -e 'if (!requireNamespace("jsonlite", quietly=TRUE)) install.packages("jsonlite", repos="https://cloud.r-project.org"); stopifnot(requireNamespace("jsonlite", quietly=TRUE))'
+          use-public-rspm: true
+      - name: Install R packages for independent guided-preview verification
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::jsonlite
+            any::survival
+          dependencies: '"hard"'
+      - name: Verify guided-preview dependencies
+        run: Rscript -e 'stopifnot(requireNamespace("jsonlite", quietly=TRUE))'
       - name: Check participant-level outcome methods and rejection cases
         if: runner.os == 'Linux'
         run: |
-          Rscript -e 'if (!requireNamespace("survival", quietly=TRUE)) install.packages("survival", repos="https://cloud.r-project.org")'
+          Rscript -e 'stopifnot(requireNamespace("survival", quietly=TRUE))'
           Rscript --vanilla browser_modules/planner/native/test.R "$RUNNER_TEMP/study-r"
       - name: Check private-project source inventory
         run: python toolkit_launcher/source_inventory.py --check
@@ -211,12 +219,20 @@ jobs:
           r-version: '4.6.0'
           use-public-rspm: true
       - name: Install app and test dependencies
-        # fs 2.1 needs libuv; use its bundled copy when compiling source packages.
-        # Fail here if an installation warning left any required namespace missing.
+        uses: r-lib/actions/setup-r-dependencies@v2
         env:
           USE_BUNDLED_LIBUV: '1'
+        with:
+          packages: |
+            any::shiny
+            any::bslib
+            any::DT
+            any::ggplot2
+            any::testthat
+          dependencies: '"hard"'
+      - name: Verify required app and test packages
         run: |
-          Rscript -e 'packages <- c("shiny", "bslib", "DT", "ggplot2", "testthat"); install.packages(packages, repos="https://cloud.r-project.org"); missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly=TRUE)]; if(length(missing)) stop("Required packages failed to install: ", paste(missing, collapse=", "))'
+          Rscript -e 'packages <- c("shiny", "bslib", "DT", "ggplot2", "testthat"); missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly=TRUE)]; if(length(missing)) stop("Required packages failed to install: ", paste(missing, collapse=", "))'
       - name: Launcher, publication-filter and theme-generation regression checks
         run: python3 -m unittest discover -s tools/tests -v
       - name: Recompute guided AE and PK previews with the original R extractors
