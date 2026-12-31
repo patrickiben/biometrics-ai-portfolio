@@ -38,6 +38,8 @@ code { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9
   padding:.1em .35em; border-radius:4px; overflow-wrap:anywhere; }
 .links { display:flex; flex-wrap:wrap; gap:8px 20px; margin:16px 0 0; padding:0; list-style:none; }
 .links a { font-weight:600; }
+.toolkit-nav a, .links a, .card h3 a { display:inline-flex; align-items:center; min-height:44px; }
+h2[id] { scroll-margin-top:1rem; }
 .note { margin:24px 0 0; padding:12px 16px; background:var(--note-bg); border-left:4px solid var(--note-line); border-radius:4px; }
 .note p:last-child { margin-bottom:0; }
 .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
@@ -73,11 +75,24 @@ footer.site { margin:48px 0 0; padding:20px 0 40px; border-top:1px solid var(--l
 <body>
 <div class="wrap">
 <header class="site">
-  <nav class="toolkit-nav" aria-label="Toolkit navigation"><a href="../../TOOLKIT_SETUP.html">Trial Biostatistics Toolkit</a><a href="index.html">eCRF workspace</a><button class="theme-toggle" type="button" aria-label="Switch color mode">Light / dark</button></nav>
+  <nav class="toolkit-nav" aria-label="Toolkit navigation">
+    <a href="../../index.html">Toolkit home</a>
+    <a href="../../toolkit_launcher/index.html">All modules</a>
+    <a href="../../TOOLKIT_SETUP.html">Setup guide</a>
+    <button class="theme-toggle" type="button" aria-label="Switch color mode">Light / dark</button>
+  </nav>
   <p class="kicker">Trial Biostatistics Toolkit</p>
   <h1>eCRF review workspace</h1>
   <p class="lede">Four client-neutral tools for reviewing clinical data extracts. Upload your CSV files, map their fields and run the checks directly in your browser. No installation, account, code editing or command line is required.</p>
-  <ul class="links"><li><a href="#apps">Open a tool</a></li><li><a href="https://github.com/patrickiben/biometrics-ai-portfolio/blob/main/ecrf_pipeline/USER_GUIDE.md">Guided user guide</a></li><li><a href="evaluation.html">Historical evaluation</a></li><li><a href="case-study.html">Worked case study</a></li></ul>
+  <ul class="links">
+    <li><a href="#apps">Choose a tool</a></li>
+    <li><a href="#start">How to run a review</a></li>
+    <li><a href="#privacy">Privacy and exports</a></li>
+    <li><a href="#evidence">Evidence and limits</a></li>
+    <li><a href="https://github.com/patrickiben/biometrics-ai-portfolio/blob/main/ecrf_pipeline/USER_GUIDE.md">User guide</a></li>
+    <li><a href="evaluation.html">Historical evaluation</a></li>
+    <li><a href="case-study.html">Worked case study</a></li>
+  </ul>
   <div class="note" role="note"><p>Every tool starts blank. <strong>Load synthetic example</strong> is optional and uses fictional data. No client data or licensed MedDRA dictionary is bundled. Your own coding data requires your own dictionary CSV.</p></div>
 </header>
 <main>
@@ -131,7 +146,7 @@ footer.site { margin:48px 0 0; padding:20px 0 40px; border-top:1px solid var(--l
   </figure>
 </section>
 </main>
-<footer class="site"><p>Apache-2.0 &middot; <a href="https://github.com/patrickiben/biometrics-ai-portfolio/tree/main/ecrf_pipeline">Source and notices</a> &middot; <a href="../../TOOLKIT_SETUP.html">Trial Biostatistics Toolkit</a></p></footer>
+<footer class="site"><p>Apache-2.0 &middot; <a href="https://github.com/patrickiben/biometrics-ai-portfolio/tree/main/ecrf_pipeline">Source and notices</a> &middot; <a href="../../START_HERE.html">Full toolkit library</a></p></footer>
 </div>
 </body>
 </html>

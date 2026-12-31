@@ -67,14 +67,36 @@ function zip(file){
   return JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',
     'import csv,io,json,sys,zipfile,hashlib\nz=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None\nf={n:z.read(n).decode("utf-8") for n in z.namelist()}\nprint(json.dumps({"files":f,"csv":{n:list(csv.DictReader(io.StringIO(s))) for n,s in f.items() if n.endswith(".csv")},"sha256":{n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist()}}))',file],{maxBuffer:20*1024*1024}).toString());
 }
+// The host changes its theme before Streamlit finishes repainting the results.
+// Require the new app color and the usable result controls after the rerender.
+async function renderedResults(page,downloadLabel,theme,previous,timeout=15000){
+  await page.waitForFunction(({theme,previous})=>{
+    const app=document.querySelector('[data-testid="stApp"]');
+    return app && document.documentElement.dataset.theme===theme &&
+      (!previous || getComputedStyle(app).backgroundColor!==previous);
+  },{theme,previous},{timeout});
+  const table=page.locator('[data-testid="stDataFrame"]:visible').first();
+  const action=page.getByRole('button',{name:downloadLabel,exact:true});
+  await table.waitFor({state:'visible',timeout});
+  await action.waitFor({state:'visible',timeout});
+  await settled(page);
+  assert.ok(await table.isVisible(),'Results table remains rendered');
+  assert.ok(await action.isVisible() && await action.isEnabled(),'Result download remains usable');
+  if(downloadLabel==='Download complete coding package'){
+    assert.ok(await page.getByRole('heading',{name:'Unreviewed coding candidates'}).isVisible(),'Coding results remain available');
+  }
+  const color=await page.locator('[data-testid="stApp"]').evaluate(e=>getComputedStyle(e).backgroundColor);
+  if(previous)assert.notEqual(color,previous,'Streamlit completed the theme change');
+  return color;
+}
 async function themesAndPhone(page,dir,downloadLabel){
   const before=await download(page,downloadLabel,path.join(dir,'before-theme.zip'));
   const colors=[];
   for(const theme of ['dark','light']){
-    if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('.theme-toggle').click();
-    await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await page.waitForTimeout(200);
-    colors.push(await page.locator('[data-testid="stApp"]').evaluate(e=>getComputedStyle(e).backgroundColor));
-    assert.ok(await page.locator('[data-testid="stDataFrame"]').count()>0,'Results table remains rendered');
+    const changing=await page.locator('html').getAttribute('data-theme')!==theme;
+    const previous=changing?await page.locator('[data-testid="stApp"]').evaluate(e=>getComputedStyle(e).backgroundColor):null;
+    if(changing)await page.locator('.theme-toggle').click();
+    colors.push(await renderedResults(page,downloadLabel,theme,previous));
     assert.equal(await page.evaluate(()=>globalThis.ecrfXSS||0),0,'Uploaded markup inert');
     await page.screenshot({path:path.join(dir,theme+'.png'),fullPage:true});
   }

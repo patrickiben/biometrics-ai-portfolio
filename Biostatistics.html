@@ -6,6 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biostatistics | Trial biostatistics toolkit</title>
 <link rel="stylesheet" href="site.css">
+<style>
+/* Leave room for the sticky navigation. Let it scroll away when it wraps. */
+html { scroll-padding-top: 5rem; }
+@media (max-width: 72rem), (max-height: 34rem) {
+  .top { position: static; }
+  html { scroll-padding-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.hero .learn-links { display: flex; gap: 0 20px; }
+.links a, .top .nav a { font-size: 12px; padding-block: 8px; }
+@media (max-width: 700px) {
+  .links a, .top .nav a, .hero .learn-links a { min-height: 44px; padding-block: 11px; }
+}
+</style>
 <!-- toolkit-theme:start -->
 <style id="toolkit-legacy-theme">
 /* assets/theme/tokens.css: the portfolio's design tokens, the single source of every color.
@@ -268,12 +282,12 @@ html[data-theme] .top b{white-space:normal}
 <body>
 <div class="top">
   <b>Trial biostatistics toolkit</b>
-  <div class="nav">
+  <nav class="nav" aria-label="Toolkit navigation">
     <a href="index.html">Home</a>
     <a href="Operations.html">Operations</a>
-    <a href="Biostatistics.html" class="here">Biostatistics</a>
+    <a href="Biostatistics.html" class="here" aria-current="page">Biostatistics</a>
     <a href="START_HERE.html">Full library</a><a href="GET_STARTED.html">Get started</a>
-  </div>
+  </nav>
 </div>
 <div class="wrap">
   <header class="hero">
@@ -281,6 +295,11 @@ html[data-theme] .top b{white-space:normal}
     <div class="eyebrow" style="color:var(--green)">For the biostatistician</div>
     <h1>Biostatistics</h1>
     <p class="sub">The hands-on build: the artifacts a biostatistician actually uses. Runnable R analyses with SAS reference exports, vaccine immunogenicity and reactogenicity, a narrative-interpretation drafter that never sources a number, the full Protocol&rarr;CSR deliverables pipeline, an end-to-end synthetic study sandbox, a worked bioequivalence study and the validation harness. These are templates and working tools to adapt and validate for each study and organization, not validated production systems.</p>
+    <nav class="learn-links" aria-label="Browser tools">
+      <a href="apps/methods/?module=study">Run the SIMBE01 study</a>
+      <a href="browser_modules/register/index.html">Open the deliverables register</a>
+      <a href="ecrf_pipeline/docs/index.html#apps">Choose an eCRF tool</a>
+    </nav>
   </header>
 
   <div class="firstbox"><b>Browser-first toolkit:</b> <a href="toolkit_launcher/index.html">Open any of the 23 modules</a> with no local R, Python or toolkit installation for core workflows. Guided study inputs, R execution, complete exports and optional service connections. <a href="TOOLKIT_SETUP.html">Workflow, compatibility and scope</a>.</div>
